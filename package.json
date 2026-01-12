@@ -1,0 +1,55 @@
+{
+  "name": "wag-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@stomp/stompjs": "^7.2.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.1",
+    "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.13.2",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-scripts": "5.0.1",
+    "sockjs-client": "^1.6.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "start:3001": "PORT=3001 react-scripts start",
+    "start:3002": "PORT=3002 react-scripts start",
+    "start:https:3001": "HTTPS=true PORT=3001 react-scripts start",
+    "start:https:3002": "HTTPS=true PORT=3002 react-scripts start",
+    "start:https": "lt --port 3002 --subdomain wag-app-test",
+    "tunnel:3001": "lt --port 3001 --subdomain https://wag-app-1.loca.lt",
+    "tunnel:3002": "lt --port 3002 --subdomain https://wag-app-2.loca.lt",
+    "start:https:both": "concurrently -k -n APP1,APP2,TUN1,TUN2 -c blue,green,yellow,magenta \"npm run start:https:3001\" \"npm run start:https:3002\" \"npm run tunnel:3001\" \"npm run tunnel:3002\"",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19"
+  }
+}
